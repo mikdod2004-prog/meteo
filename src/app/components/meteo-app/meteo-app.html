@@ -1,0 +1,37 @@
+<h1>Meteo App</h1>
+<input
+  type="text"
+  placeholder="Enter city name"
+  [(ngModel)]="cityInput"
+  (keyup.enter)="search()"
+/>
+<button (click)="search()">Get Weather</button>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+@if (places().length) {
+  <select (change)="onSelectPlace($any($event.target).value)">
+    <option value="" disabled selected>Select a city</option>
+    @for (place of places(); track place.id) {
+      <option [value]="place.id">{{ place.name }} ({{ place.country }}{{ place.admin1 ? ', ' + place.admin1 : '' }})</option>
+    }
+  </select>
+}
+
+@if (city()) {
+  <div id="weather-result">
+    <p id="city">{{ city() }}</p>
+    <div class="temperature-row">
+      <p id="temperature">{{ temperature() }}°C</p>
+      @if (isDay()) {
+        <img src="assets/sole.jpg" alt="Giorno" class="weather-icon" />
+      } @else {
+        <img src="assets/luna.jpg" alt="Notte" class="weather-icon" />
+      }
+    </div>
+  </div>
+}
+
+
